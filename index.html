@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Md. Raja Mia Raj: AI research and software engineering</title>
+  <meta name="description" content="Computer Science student at North South University, Bangladesh, and Research Assistant in the medical sector. Language models with memory, healthcare AI, and full-stack web products.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; font-src 'self'; img-src 'self' https://raw.githubusercontent.com; base-uri 'none'; form-action 'none'">
+  <link rel="canonical" href="https://mrrajamiaraj.github.io/">
+  <meta property="og:type" content="profile">
+  <meta property="og:url" content="https://mrrajamiaraj.github.io/">
+  <meta property="og:title" content="Md. Raja Mia Raj: AI research and software engineering">
+  <meta property="og:description" content="Language models with memory, healthcare AI, and full-stack web products.">
+  <meta property="og:image" content="https://mrrajamiaraj.github.io/og.jpg">
+  <meta property="og:image:alt" content="Md. Raja Mia Raj, Research Assistant and software engineer">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#F7F9FF" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#080D1C" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/bricolage-grotesque-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script src="theme.js"></script>
+  <script src="main.js" type="module"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="bar">
+    <div class="wrap">
+      <a class="mark" href="#top">Raja Mia Raj</a>
+      <button class="menu" type="button" aria-expanded="false" aria-controls="nav" hidden>Menu</button>
+      <nav id="nav" aria-label="Sections">
+        <a href="#research">Research</a>
+        <a href="#projects">Projects</a>
+        <a href="#experience">Experience</a>
+        <a href="#skills">Skills</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <button class="theme" type="button" hidden>Dark theme</button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero wrap" id="top">
+      <div class="intro">
+        <h1>I'm Raja. I study how machines remember, and build software people use.</h1>
+        <p class="lead">I'm a final-year Computer Science student at North South University in Dhaka, and a Research Assistant in the medical sector. My interests are language models with memory and AI for healthcare, and I build web products from the database up.</p>
+        <p class="actions">
+          <a class="button" href="#projects">See my projects</a>
+          <a class="button quiet" href="https://github.com/mrrajamiaraj">GitHub profile</a>
+        </p>
+      </div>
+
+      <div class="demo" id="demo">
+        <h2>What should memory forget?</h2>
+        <p>This computer has room for three pages. When a new one arrives, an old one has to go. Pick the rule.</p>
+        <div class="rules" role="group" aria-label="Replacement rule"></div>
+        <p class="rule-note"></p>
+        <div class="grid"></div>
+        <p class="result" aria-live="polite"></p>
+        <p class="controls"><button class="replay" type="button">Play again</button> <a href="https://github.com/mrrajamiaraj/Android-Memory-Simulator">See the Android app</a></p>
+        <noscript><p>With JavaScript on, this shows how three replacement rules handle the same 14 requests. First in, first out needs 10 loads, least recently used needs 9, and the best possible is 7.</p></noscript>
+      </div>
+    </section>
+
+    <section id="research" class="wrap">
+      <h2>Research</h2>
+      <p class="lead">Operating systems worked out long ago that what you forget matters as much as what you keep. Language models are meeting the same problem now, and that is what I want to work on.</p>
+      <dl class="topics">
+        <div><dt>Memory-augmented language models</dt><dd>What a model should store outside its weights, and when it should look something up.</dd></div>
+        <div><dt>Code generation and in-context learning</dt><dd>What helps a model write code that runs, not just code that looks right.</dd></div>
+        <div><dt>Healthcare AI and computer vision</dt><dd>Models for medical data, and whether they hold up outside the data they learned from.</dd></div>
+        <div><dt>Model compression</dt><dd>How much of a large model can be removed before its output changes.</dd></div>
+      </dl>
+      <p>My research code is not public yet. I'm glad to talk about it.</p>
+    </section>
+
+    <section id="projects" class="wrap">
+      <h2>Projects</h2>
+
+      <article class="lead-project">
+        <div>
+          <h3>NSU Games and Sports Club website</h3>
+          <p>The club's official site, with a content system I built so members can publish events, results and photos without a developer.</p>
+          <p>The interesting part is what visitors don't see. Contact details sit in tables the public key cannot read, admins sign in with a second factor, and the database is dumped, encrypted and row-counted every week. Tests cover three browser engines from phone to desktop.</p>
+          <p class="links"><a href="https://nsusc.org">Visit nsusc.org</a> <a href="https://github.com/mrrajamiaraj/nsu-sc-website">Source code</a></p>
+        </div>
+        <ul class="stack" aria-label="Built with"><li>Next.js</li><li>TypeScript</li><li>Supabase</li><li>Cloudflare R2</li><li>Playwright</li></ul>
+      </article>
+
+      <div class="projects">
+        <article>
+          <h3>Food Lagbe</h3>
+          <div>
+            <p>Food delivery with separate portals for customers, restaurants, riders and admins, and a live map of the rider.</p>
+            <p>Prices, balances and payouts are worked out inside Postgres, so a tampered cart changes nothing. Twenty tests run against the real schema to check that.</p>
+            <p class="links"><a href="https://github.com/mrrajamiaraj/cse_327_food_app">Food Lagbe source</a></p>
+          </div>
+          <ul class="stack" aria-label="Built with"><li>Next.js</li><li>Postgres</li><li>Google Maps</li></ul>
+        </article>
+        <article>
+          <h3>CBC anemia classifier</h3>
+          <div>
+            <p>Sorts a Complete Blood Count into nine categories with a Random Forest, behind an API that refuses impossible values and wrong units.</p>
+            <p>Its README says what the 98% accuracy does not prove. It is coursework, not a medical device.</p>
+            <p class="links"><a href="https://github.com/mrrajamiaraj/CSE-299-Anemia-Detection">Classifier source</a></p>
+          </div>
+          <ul class="stack" aria-label="Built with"><li>Python</li><li>scikit-learn</li><li>FastAPI</li></ul>
+        </article>
+        <article>
+          <h3>SelfShield</h3>
+          <div>
+            <p>A prototype for international students that answers one question: how many months can you keep studying if something goes wrong?</p>
+            <p class="links"><a href="https://mrrajamiaraj.github.io/Slef_Shield/">Open the demo</a> <a href="https://github.com/mrrajamiaraj/Slef_Shield">SelfShield source</a></p>
+          </div>
+          <ul class="stack" aria-label="Built with"><li>Next.js</li><li>TypeScript</li><li>Tailwind CSS</li></ul>
+        </article>
+        <article>
+          <h3>Shrynk</h3>
+          <div>
+            <p>Huffman compression written from scratch, with its own file format and a desktop window. Files come back byte for byte, and damaged ones are caught.</p>
+            <p class="links"><a href="https://github.com/mrrajamiaraj/cse_323_file_compression_system">Shrynk source</a></p>
+          </div>
+          <ul class="stack" aria-label="Built with"><li>Python</li><li>PyQt5</li></ul>
+        </article>
+        <article>
+          <h3>PageFlow</h3>
+          <div>
+            <p>The Android app behind the demo at the top of this page. It steps through four replacement rules and shows when more memory makes things worse.</p>
+            <p class="links"><a href="https://github.com/mrrajamiaraj/Android-Memory-Simulator">PageFlow source</a></p>
+          </div>
+          <ul class="stack" aria-label="Built with"><li>Kotlin</li><li>Jetpack Compose</li></ul>
+        </article>
+        <article>
+          <h3>Blossom Square Hotel</h3>
+          <div>
+            <p>Booking site and front-desk system for a hotel in Cox's Bazar, with live availability and staff roles enforced by the database.</p>
+            <p class="links"><a href="https://blossomsquare.online">Visit the hotel site</a></p>
+          </div>
+          <ul class="stack" aria-label="Built with"><li>Next.js</li><li>Supabase</li><li>TypeScript</li></ul>
+        </article>
+      </div>
+    </section>
+
+    <section id="experience" class="wrap">
+      <h2>Experience and education</h2>
+      <ul class="timeline">
+        <li><h3>Research Assistant</h3><p>Now</p><p>Research in the medical sector, alongside my degree.</p></li>
+        <li><h3>Teaching Assistant, North South University</h3><p>Four semesters</p><p>Supported five courses, including mathematics.</p></li>
+        <li><h3>Media Lead, IEEE Women in Engineering student group</h3><p>Now</p><p>I also volunteer with the university's sports clubs.</p></li>
+        <li><h3>BSc in Computer Science and Engineering, North South University</h3><p>Final year</p><p>Operating systems, databases, software engineering, pattern recognition and neural networks.</p></li>
+      </ul>
+    </section>
+
+    <section id="skills" class="wrap">
+      <h2>Skills</h2>
+      <p>Everything except the last line appears in my public code.</p>
+      <dl class="skills">
+        <div><dt>Languages</dt><dd>Python, TypeScript, JavaScript, SQL, C++, Kotlin, PHP</dd></div>
+        <div><dt>Machine learning</dt><dd>scikit-learn, pandas, NumPy, FastAPI, Streamlit</dd></div>
+        <div><dt>Web</dt><dd>React, Next.js, Tailwind CSS, HTML, CSS</dd></div>
+        <div><dt>Data</dt><dd>PostgreSQL, Supabase, MySQL</dd></div>
+        <div><dt>Desktop and mobile</dt><dd>PyQt5, Jetpack Compose</dd></div>
+        <div><dt>Tools</dt><dd>Git, GitHub Actions, Docker, Playwright, pytest, Vercel</dd></div>
+        <div><dt>In private research work</dt><dd>PyTorch, Hugging Face Transformers</dd></div>
+      </dl>
+      <img class="stats" src="https://raw.githubusercontent.com/mrrajamiaraj/mrrajamiaraj/output/stats-light.svg" data-dark="https://raw.githubusercontent.com/mrrajamiaraj/mrrajamiaraj/output/stats-dark.svg" width="1200" height="236" loading="lazy" alt="My GitHub activity: contributions this year, merged pull requests, public repositories, and languages by code size. Updated daily.">
+    </section>
+
+    <section id="contact" class="wrap contact">
+      <h2>Let's talk</h2>
+      <p class="lead">I'm looking for international internships, research collaborations, and software, AI or machine learning engineering roles.</p>
+      <p class="actions"><a class="button" href="https://github.com/mrrajamiaraj/mrrajamiaraj/issues/new?title=Hello">Write to me on GitHub</a></p>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <p>Built by hand with HTML, CSS and a little JavaScript. <a href="https://github.com/mrrajamiaraj/mrrajamiaraj.github.io">Read the source</a>.</p>
+  </footer>
+</body>
+</html>
