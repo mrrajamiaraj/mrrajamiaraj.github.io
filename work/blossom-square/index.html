@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Blossom Square — Hotel website, booking engine &amp; operations dashboard · Case study</title>
+  <meta name="description" content="Case study: a live hotel website for Blossom Square Hotel & Suites in Cox's Bazar, with its own booking engine and a role-based hotel operations dashboard. Built with Next.js, React, TypeScript, Supabase (PostgreSQL) and Vercel.">
+  <meta name="theme-color" content="#0b0f0d">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Blossom Square — Case study">
+  <meta property="og:description" content="Hotel website, booking engine and operations dashboard. Next.js · Supabase · PostgreSQL · Vercel.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%230b0f0d' stroke='%23c8ab74'/%3E%3Cpath d='M16 6v20M6 16h20' stroke='%23c8ab74' stroke-width='1.4'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="assets/images/site/desktop-home.webp">
+  <link rel="stylesheet" href="style.css">
+  <link rel="canonical" href="https://mrrajamiaraj.github.io/work/blossom-square/">
+  <meta property="og:url" content="https://mrrajamiaraj.github.io/work/blossom-square/">
+  <meta property="og:image" content="https://mrrajamiaraj.github.io/work/blossom-square/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="The Blossom Square Hotel homepage on a desktop browser.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../film.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="progress" aria-hidden="true"><span></span></div>
+
+  <header class="topbar" data-topbar>
+    <a class="topbar__back" data-portfolio-link href="#" hidden>
+      <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4.5 7 10l5.5 5.5" /></svg>
+      <span>Portfolio</span>
+    </a>
+    <span class="topbar__brand" data-field="name"></span>
+    <nav class="topbar__nav" aria-label="Case study sections">
+      <button class="topbar__menu" type="button" aria-expanded="false" aria-controls="section-nav" aria-label="Sections">
+        <span>Sections</span>
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 7h12M4 13h12" /></svg>
+      </button>
+      <ol id="section-nav" class="topbar__list"></ol>
+    </nav>
+    <a class="btn btn--small btn--accent" data-live-link target="_blank" rel="noopener" aria-label="Visit live site (opens in a new tab)">
+      <span>Visit live site</span>
+      <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 13 13 7M8 7h5v5" /></svg>
+    </a>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top" aria-labelledby="hero-title"></section>
+    <section class="pf-film" id="film" aria-labelledby="film-title">
+      <div class="pf-film__in">
+        <p class="pf-film__title" id="film-title" role="heading" aria-level="2">The film <span>3 minutes</span></p>
+        <video controls playsinline preload="none" width="1280" height="720" poster="film-poster.jpg" aria-label="The film"><source src="film.mp4" type="video/mp4">Your browser can't play this film. <a href="film.mp4">Download it</a>.</video>
+        <p class="pf-film__note">Music: original score, with “Sepia Skyline” by DPStudioMusic (Pixabay) and the Salamander Grand Piano by Alexander Holm (<a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>). Bookings and guests shown in the dashboard are sample data.</p>
+      </div>
+    </section>
+    <section class="section stats" id="numbers" aria-label="Project in numbers"></section>
+    <section class="section overview" id="overview" data-nav="Overview" aria-labelledby="overview-title"></section>
+    <section class="section challenge" id="challenge" data-nav="Challenge" aria-labelledby="challenge-title"></section>
+    <section class="section design" id="design" data-nav="Design" aria-labelledby="design-title"></section>
+    <section class="section preview" id="preview" data-nav="Preview" aria-labelledby="preview-title"></section>
+    <section class="section features" id="features" data-nav="Features" aria-labelledby="features-title"></section>
+    <section class="section stack" id="stack" data-nav="Stack" aria-labelledby="stack-title"></section>
+    <section class="section arch" id="architecture" data-nav="Architecture" aria-labelledby="arch-title"></section>
+    <section class="section booking" id="booking" data-nav="Booking engine" aria-labelledby="booking-title"></section>
+    <section class="section admin" id="admin" data-nav="Dashboard" aria-labelledby="admin-title"></section>
+    <section class="section process" id="process" data-nav="Process" aria-labelledby="process-title"></section>
+    <section class="section solutions" id="solutions" data-nav="Problems solved" aria-labelledby="solutions-title"></section>
+    <section class="section security" id="security" data-nav="Security" aria-labelledby="security-title"></section>
+    <section class="section perf" id="performance" data-nav="Performance" aria-labelledby="perf-title"></section>
+    <section class="section outcome" id="outcome" data-nav="Outcome" aria-labelledby="outcome-title"></section>
+    <section class="section contribution" id="contribution" data-nav="My role" aria-labelledby="contribution-title"></section>
+    <section class="section gallery" id="gallery" data-nav="Gallery" aria-labelledby="gallery-title"></section>
+  </main>
+
+  <footer class="footer" id="footer"></footer>
+
+  <button class="totop" type="button" aria-label="Back to top" hidden>
+    <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 15V5M5 10l5-5 5 5" /></svg>
+  </button>
+
+  <dialog class="lightbox" aria-label="Screenshot viewer">
+    <figure class="lightbox__figure">
+      <img alt="">
+      <figcaption></figcaption>
+    </figure>
+    <button class="lightbox__btn lightbox__close" type="button" aria-label="Close">
+      <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5 5 15" /></svg>
+    </button>
+    <button class="lightbox__btn lightbox__prev" type="button" aria-label="Previous image">
+      <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4.5 7 10l5.5 5.5" /></svg>
+    </button>
+    <button class="lightbox__btn lightbox__next" type="button" aria-label="Next image">
+      <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 4.5 13 10l-5.5 5.5" /></svg>
+    </button>
+    <p class="lightbox__count" aria-live="polite"></p>
+  </dialog>
+
+  <noscript>
+    <div class="noscript">
+      <h1>Blossom Square — case study</h1>
+      <p>This interactive case study needs JavaScript. The live project is at <a href="https://blossomsquare.online/">blossomsquare.online</a>.</p>
+    </div>
+  </noscript>
+
+  <!-- Project content first, then the reusable presentation logic. -->
+  <script src="assets/data/project.js"></script>
+  <script src="script.js" defer></script>
+</body>
+</html>
