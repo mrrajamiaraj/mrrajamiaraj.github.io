@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
+  <style>
+    .w { fill: none; stroke: rgba(140, 180, 230, .08); stroke-linecap: round; }
+    .c { fill: none; stroke: rgba(170, 205, 245, .10); stroke-linecap: round; }
+    .route { fill: none; stroke: #3ee0c8; stroke-width: 2; stroke-linecap: round; stroke-dasharray: 1600; stroke-dashoffset: 1600; animation: draw 5.5s cubic-bezier(.2, .8, .2, 1) .6s forwards; opacity: .85; }
+    .flow { fill: none; stroke: #ff8a95; stroke-width: 2.4; stroke-linecap: round; stroke-dasharray: 10 60; opacity: .35; animation: flow 6s linear infinite; }
+    .tip { fill: #3ee0c8; opacity: 0; animation: show .4s ease 5.6s forwards; }
+    .tip-halo { fill: none; stroke: #3ee0c8; stroke-width: 1.5; opacity: 0; transform-origin: 1138px 266px; animation: halo 2.6s ease-out 6s infinite; }
+    @keyframes draw { to { stroke-dashoffset: 0; } }
+    @keyframes flow { to { stroke-dashoffset: -280; } }
+    @keyframes show { to { opacity: 1; } }
+    @keyframes halo { 0% { opacity: .7; transform: scale(.4); } 100% { opacity: 0; transform: scale(2.6); } }
+    @media (prefers-reduced-motion: reduce) {
+      .route { animation: none; stroke-dashoffset: 0; }
+      .flow, .tip-halo { animation: none; }
+      .tip { animation: none; opacity: 1; }
+    }
+  </style>
+  <!-- vessel walls -->
+  <g>
+    <path class="w" stroke-width="58" d="M380 1060 C 520 860, 640 760, 760 600 S 980 330, 1180 250 S 1500 120, 1680 60"/>
+    <path class="w" stroke-width="40" d="M760 600 C 880 640, 1040 700, 1200 820 S 1460 980, 1640 1040"/>
+    <path class="w" stroke-width="30" d="M1010 400 C 1090 470, 1180 500, 1300 520 S 1520 560, 1660 600"/>
+    <path class="w" stroke-width="24" d="M620 760 C 560 700, 470 670, 360 660 S 140 650, -40 690"/>
+    <path class="c" stroke-width="22" d="M380 1060 C 520 860, 640 760, 760 600 S 980 330, 1180 250 S 1500 120, 1680 60"/>
+    <path class="c" stroke-width="14" d="M760 600 C 880 640, 1040 700, 1200 820 S 1460 980, 1640 1040"/>
+    <path class="c" stroke-width="10" d="M1010 400 C 1090 470, 1180 500, 1300 520 S 1520 560, 1660 600"/>
+  </g>
+  <!-- blood flow -->
+  <path class="flow" d="M380 1060 C 520 860, 640 760, 760 600 S 980 330, 1180 250 S 1500 120, 1680 60"/>
+  <path class="flow" style="animation-duration:7.5s" d="M760 600 C 880 640, 1040 700, 1200 820 S 1460 980, 1640 1040"/>
+  <!-- guide-wire route -->
+  <path class="route" d="M420 1010 C 540 850, 650 750, 760 600 S 960 340, 1138 266"/>
+  <circle class="tip-halo" cx="1138" cy="266" r="12"/>
+  <circle class="tip" cx="1138" cy="266" r="6"/>
+</svg>
