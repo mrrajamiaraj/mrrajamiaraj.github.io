@@ -24,6 +24,8 @@ Open <http://localhost:8080>.
 | `main.js` | Demo drawing, theme button and small-screen menu |
 | `theme.js` | Applies a saved theme before the page appears |
 | `og.jpg` | Picture shown when the link is shared |
+| `work/` | One folder per case study, each with its own page, pictures and film |
+| `img/` | Project pictures on the home page |
 
 GitHub Pages publishes every push to `main`. The activity card comes from the `output` branch of [my profile repository](https://github.com/mrrajamiaraj/mrrajamiaraj) and updates daily.
 
@@ -33,6 +35,8 @@ GitHub Pages publishes every push to `main`. The activity card comes from the `o
 npm test
 ```
 
-CI also checks the HTML. The page works without JavaScript, by keyboard, and with reduced motion.
+The tests also check that every file a case study needs is there, and that no draft notes or private app addresses slip in. CI also checks the HTML. The page works without JavaScript, by keyboard, and with reduced motion.
 
-Fonts: Bricolage Grotesque and Hanken Grotesk, under the [SIL Open Font License](fonts/LICENSE.txt).
+The screens in the case studies use sample data: the patients, card numbers and amounts are made up. Three of the case studies load their fonts from Google Fonts.
+
+Fonts on the home page: Bricolage Grotesque and Hanken Grotesk, under the [SIL Open Font License](fonts/LICENSE.txt).

@@ -78,19 +78,59 @@
     <section id="projects" class="wrap">
       <h2>Projects</h2>
 
-      <article class="lead-project">
-        <div>
-          <h3>NSU Games and Sports Club website</h3>
-          <p>The club's official site, with a content system I built so members can publish events, results and photos without a developer.</p>
-          <p>The interesting part is what visitors don't see. Contact details sit in tables the public key cannot read, admins sign in with a second factor, and the database is dumped, encrypted and row-counted every week. Tests cover three browser engines from phone to desktop.</p>
-          <p class="links"><a href="https://nsusc.org">Visit nsusc.org</a> <a href="https://github.com/mrrajamiaraj/nsu-sc-website">Source code</a></p>
-        </div>
-        <ul class="stack" aria-label="Built with"><li>Next.js</li><li>TypeScript</li><li>Supabase</li><li>Cloudflare R2</li><li>Playwright</li></ul>
-      </article>
+      <div class="cases">
+        <article class="wide">
+          <a class="shot" href="work/nsu-sports-club/" tabindex="-1" aria-hidden="true"><img src="img/nsu-sports-club.webp" width="960" height="540" alt=""></a>
+          <div>
+            <h3>NSU Games and Sports Club website</h3>
+            <p>The club's official site, with a content system I built so members can publish events, results and photos without a developer.</p>
+            <p>The interesting part is what visitors don't see. Contact details sit in tables the public key cannot read, admins sign in with a second factor, and the database is dumped, encrypted and row-counted every week.</p>
+            <p class="links"><a href="work/nsu-sports-club/">Club website case study</a> <a href="https://nsusc.org">Visit nsusc.org</a> <a href="https://github.com/mrrajamiaraj/nsu-sc-website">Source code</a></p>
+            <ul class="stack" aria-label="Built with"><li>Next.js</li><li>TypeScript</li><li>Supabase</li><li>Cloudflare R2</li><li>Playwright</li></ul>
+          </div>
+        </article>
+        <article>
+          <a class="shot" href="work/blossom-square/" tabindex="-1" aria-hidden="true"><img src="img/blossom-square.webp" width="960" height="540" alt="" loading="lazy"></a>
+          <div>
+            <h3>Blossom Square Hotel</h3>
+            <p>Booking site and front-desk system for a hotel in Cox's Bazar. In a test, 25 guests tried to hold the last three rooms at once: three got a room and 22 were told it was full.</p>
+            <p class="links"><a href="work/blossom-square/">Hotel case study and film</a> <a href="https://blossomsquare.online">Visit the hotel site</a></p>
+            <ul class="stack" aria-label="Built with"><li>Next.js</li><li>Supabase</li><li>TypeScript</li></ul>
+          </div>
+        </article>
+        <article>
+          <a class="shot" href="work/medimatrix/" tabindex="-1" aria-hidden="true"><img src="img/medimatrix.webp" width="960" height="540" alt="" loading="lazy"></a>
+          <div>
+            <h3>MediMatrix</h3>
+            <p>Reads a blood count from a photo or typed values and suggests the next test, in English and Bangla. A four-person team project: I designed and built the interface. It supports a clinician's decision and is not a diagnosis.</p>
+            <p class="links"><a href="work/medimatrix/">MediMatrix case study and film</a> <a href="https://bloodlensai.com">Visit bloodlensai.com</a></p>
+            <ul class="stack" aria-label="Built with"><li>Django</li><li>JavaScript</li><li>scikit-learn</li><li>XGBoost</li></ul>
+          </div>
+        </article>
+        <article>
+          <a class="shot" href="work/patient-tracker/" tabindex="-1" aria-hidden="true"><img src="img/patient-tracker.webp" width="960" height="540" alt="" loading="lazy"></a>
+          <div>
+            <h3>Master Patient Tracker</h3>
+            <p>The register a cath lab team uses to follow every case, see which discs are still missing and open the right folder. The app is private, and every patient shown here is invented.</p>
+            <p class="links"><a href="work/patient-tracker/">Tracker case study and film</a></p>
+            <ul class="stack" aria-label="Built with"><li>JavaScript</li><li>Postgres</li><li>Google Apps Script</li></ul>
+          </div>
+        </article>
+        <article>
+          <a class="shot" href="work/rmr-finance/" tabindex="-1" aria-hidden="true"><img src="img/rmr-finance.webp" width="960" height="540" alt="" loading="lazy"></a>
+          <div>
+            <h3>RMR Finance</h3>
+            <p>My own money tracker for a bank balance, two credit cards, loans and instalments, exact to the paisa. The app is private, and the names and amounts shown here are fictional.</p>
+            <p class="links"><a href="work/rmr-finance/">Finance case study and film</a></p>
+            <ul class="stack" aria-label="Built with"><li>Next.js</li><li>React</li><li>Supabase</li><li>TypeScript</li></ul>
+          </div>
+        </article>
+      </div>
 
+      <h3 class="more">More projects</h3>
       <div class="projects">
         <article>
-          <h3>Food Lagbe</h3>
+          <h4>Food Lagbe</h4>
           <div>
             <p>Food delivery with separate portals for customers, restaurants, riders and admins, and a live map of the rider.</p>
             <p>Prices, balances and payouts are worked out inside Postgres, so a tampered cart changes nothing. Twenty tests run against the real schema to check that.</p>
@@ -99,7 +139,7 @@
           <ul class="stack" aria-label="Built with"><li>Next.js</li><li>Postgres</li><li>Google Maps</li></ul>
         </article>
         <article>
-          <h3>CBC anemia classifier</h3>
+          <h4>CBC anemia classifier</h4>
           <div>
             <p>Sorts a Complete Blood Count into nine categories with a Random Forest, behind an API that refuses impossible values and wrong units.</p>
             <p>Its README says what the 98% accuracy does not prove. It is coursework, not a medical device.</p>
@@ -108,7 +148,7 @@
           <ul class="stack" aria-label="Built with"><li>Python</li><li>scikit-learn</li><li>FastAPI</li></ul>
         </article>
         <article>
-          <h3>SelfShield</h3>
+          <h4>SelfShield</h4>
           <div>
             <p>A prototype for international students that answers one question: how many months can you keep studying if something goes wrong?</p>
             <p class="links"><a href="https://mrrajamiaraj.github.io/Slef_Shield/">Open the demo</a> <a href="https://github.com/mrrajamiaraj/Slef_Shield">SelfShield source</a></p>
@@ -116,7 +156,7 @@
           <ul class="stack" aria-label="Built with"><li>Next.js</li><li>TypeScript</li><li>Tailwind CSS</li></ul>
         </article>
         <article>
-          <h3>Shrynk</h3>
+          <h4>Shrynk</h4>
           <div>
             <p>Huffman compression written from scratch, with its own file format and a desktop window. Files come back byte for byte, and damaged ones are caught.</p>
             <p class="links"><a href="https://github.com/mrrajamiaraj/cse_323_file_compression_system">Shrynk source</a></p>
@@ -124,20 +164,12 @@
           <ul class="stack" aria-label="Built with"><li>Python</li><li>PyQt5</li></ul>
         </article>
         <article>
-          <h3>PageFlow</h3>
+          <h4>PageFlow</h4>
           <div>
             <p>The Android app behind the demo at the top of this page. It steps through four replacement rules and shows when more memory makes things worse.</p>
             <p class="links"><a href="https://github.com/mrrajamiaraj/Android-Memory-Simulator">PageFlow source</a></p>
           </div>
           <ul class="stack" aria-label="Built with"><li>Kotlin</li><li>Jetpack Compose</li></ul>
-        </article>
-        <article>
-          <h3>Blossom Square Hotel</h3>
-          <div>
-            <p>Booking site and front-desk system for a hotel in Cox's Bazar, with live availability and staff roles enforced by the database.</p>
-            <p class="links"><a href="https://blossomsquare.online">Visit the hotel site</a></p>
-          </div>
-          <ul class="stack" aria-label="Built with"><li>Next.js</li><li>Supabase</li><li>TypeScript</li></ul>
         </article>
       </div>
     </section>

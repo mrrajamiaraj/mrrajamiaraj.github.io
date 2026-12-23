@@ -1,0 +1,513 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>RMR Finance — FinTech Case Study</title>
+  <meta name="description" content="Case study: RMR Finance, a private full-stack finance workspace for bank balances, credit cards, lending, EMI installments, repayments and a team research ledger. Next.js, Supabase Postgres with RLS, Vercel.">
+  <meta name="theme-color" content="#0A0F14">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="RMR Finance — Every Taka. Every Transaction. One Clear Picture.">
+  <meta property="og:description" content="How a private finance workspace keeps cash, debts, card bills, EMIs and repayments exact to the paisa.">
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="preload" as="image" href="assets/screenshots/desktop-light-account.jpg">
+  <link rel="canonical" href="https://mrrajamiaraj.github.io/work/rmr-finance/">
+  <meta property="og:url" content="https://mrrajamiaraj.github.io/work/rmr-finance/">
+  <meta property="og:image" content="https://mrrajamiaraj.github.io/work/rmr-finance/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="RMR Finance overview: cash, money owed and card balances side by side, with fictional values.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../film.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="progress" aria-hidden="true"><span></span></div>
+
+  <header class="topbar" id="top">
+    <a class="brand" href="#top" aria-label="RMR Finance case study, top">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="url(#bg)"/><path d="M8 22V10l8 8 8-8v12" fill="none" stroke="#E9FFF6" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#1F7A60"/><stop offset="1" stop-color="#0B3D31"/></linearGradient></defs></svg>
+      <span>RMR Finance <em>Case study</em></span>
+    </a>
+    <nav class="sectionnav" aria-label="Sections">
+      <a href="#overview">Overview</a><a href="#features">Features</a><a href="#demos">Demos</a><a href="#architecture">Architecture</a><a href="#security">Security</a><a href="#gallery">Gallery</a>
+    </nav>
+    <a class="btn btn-ghost btn-sm" data-href="portfolio" href="../../#projects">← Portfolio</a>
+  </header>
+
+  <main id="main">
+    <!-- 6 · HERO -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-bg" aria-hidden="true"><span></span><span></span><svg class="hero-lines" viewBox="0 0 1200 600" preserveAspectRatio="none"><path d="M0 470 C 200 460, 380 430, 520 380 S 820 210, 1200 120" /><path d="M0 520 C 260 515, 420 500, 600 470 S 900 400, 1200 360" /></svg></div>
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow reveal"><span class="dot"></span><span data-text="meta.category"></span></p>
+          <h1 id="hero-title" class="reveal">RMR <span>Finance</span></h1>
+          <p class="hero-tag reveal" data-text="meta.tagline"></p>
+          <p class="hero-desc reveal" data-text="meta.description"></p>
+          <div class="hero-cta reveal">
+            <a class="btn btn-ghost" href="#features">Explore features</a>
+            <a class="btn btn-ghost" href="#architecture">View architecture</a>
+          </div>
+          <dl class="hero-meta reveal">
+            <div><dt>Role</dt><dd data-text="meta.role"></dd></div>
+            <div><dt>Status</dt><dd data-text="meta.status"></dd></div>
+            <div><dt>Stack</dt><dd>Next.js 16 · React 19 · Supabase Postgres · Vercel</dd></div>
+          </dl>
+          <p class="hero-note reveal" data-text="meta.liveNote"></p>
+        </div>
+        <div class="hero-visual reveal" aria-label="The real application interface, with fictional values">
+          <figure class="laptop">
+            <div class="laptop-screen"><img src="assets/screenshots/desktop-light-account.jpg" width="2160" height="1350" alt="RMR Finance Overview: cash in City Bank, money owed to you and money owed on cards shown side by side, with a four-month chart" fetchpriority="high"></div>
+            <div class="laptop-base" aria-hidden="true"></div>
+          </figure>
+          <figure class="phone hero-phone">
+            <div class="phone-screen"><img src="assets/screenshots/mobile-light-account.jpg" width="1170" height="2532" alt="The same Overview on a phone, with app-style buttons and a bottom tab bar" loading="eager"></div>
+          </figure>
+          <div class="float-chip chip-a" aria-hidden="true"><b>৳</b> exact to the paisa</div>
+          <div class="float-chip chip-b" aria-hidden="true"><i class="k k-jade"></i>Asset <i class="k k-brass"></i>Receivable <i class="k k-coral"></i>Liability</div>
+          <p class="shot-note">Real interface · names and amounts replaced with fictional values</p>
+        </div>
+      </div>
+      <a class="scroll-cue" href="#overview" aria-label="Scroll to the overview"><span></span></a>
+    </section>
+
+    <section class="pf-film" id="film" aria-labelledby="film-title">
+      <div class="pf-film__in">
+        <p class="pf-film__title" id="film-title" role="heading" aria-level="2">The film <span>2 minutes</span></p>
+        <video controls playsinline preload="none" width="1280" height="720" poster="film-poster.jpg" aria-label="The film"><source src="film.mp4" type="video/mp4">Your browser can't play this film. <a href="film.mp4">Download it</a>.</video>
+        <p class="pf-film__note">Real interface, fictional names and amounts.</p>
+      </div>
+    </section>
+
+    <!-- 7 · OVERVIEW -->
+    <section id="overview" class="section paper" aria-labelledby="ov-title">
+      <div class="wrap">
+        <div class="split">
+          <div>
+            <p class="kicker">01 · Project overview</p>
+            <h2 id="ov-title" class="reveal">One workspace for every taka you hold, owe and are owed.</h2>
+          </div>
+          <div class="reveal">
+            <p class="lead">RMR Finance is a private web app its owner uses every day to see a bank balance, two credit cards, money lent to people, card purchases made for others, EMI installments and repayments, plus a separate ledger for a clinical research team.</p>
+            <p>It was built because those records lived in a banking app, two card statements and memory. The aim was one place where each number means exactly one thing, and where the maths is right to the paisa.</p>
+          </div>
+        </div>
+        <dl class="factgrid" id="facts"></dl>
+        <div class="stats" id="stats"></div>
+      </div>
+    </section>
+
+    <!-- 8 · PROBLEM -->
+    <section class="section" aria-labelledby="pr-title">
+      <div class="wrap">
+        <p class="kicker">02 · The problem</p>
+        <h2 id="pr-title" class="reveal">Financial life, scattered across places that don't talk.</h2>
+        <div class="problem-compare">
+          <figure class="scatter reveal" aria-labelledby="scatter-cap">
+            <div class="scrap s1"><small>Banking app</small><b>Balance ৳48,200</b></div>
+            <div class="scrap s2"><small>Card statement</small><b>Due ৳31,400</b></div>
+            <div class="scrap s3"><small>Notebook</small><b>Arif · ৳5,000?</b></div>
+            <div class="scrap s4"><small>Chat</small><b>"paid half by bKash"</b></div>
+            <div class="scrap s5"><small>Card 2</small><b>EMI 4 of 12</b></div>
+            <div class="scrap s6"><small>Sheet</small><b>Lab fees · team</b></div>
+            <figcaption id="scatter-cap">Before: fragments (fictional example)</figcaption>
+          </figure>
+          <div class="arrow-big" aria-hidden="true">→</div>
+          <figure class="unified reveal" aria-labelledby="unified-cap">
+            <div class="u-row"><span>Cash in bank</span><b class="t-jade">৳48,200</b></div>
+            <div class="u-row"><span>Owed to you</span><b class="t-brass">৳12,600</b></div>
+            <div class="u-row"><span>You owe on cards</span><b class="t-coral">৳31,400</b></div>
+            <div class="u-row"><span>EMI still to come</span><b>৳8,000</b></div>
+            <div class="u-row u-proj"><span>Bank if loans are repaid <em>projection</em></span><b class="t-blue">৳53,200</b></div>
+            <figcaption id="unified-cap">After: one view, four kinds of number kept apart (fictional example)</figcaption>
+          </figure>
+        </div>
+        <div class="cards3" id="problems"></div>
+      </div>
+    </section>
+
+    <!-- 9 · SOLUTION -->
+    <section id="features" class="section deep" aria-labelledby="so-title">
+      <div class="wrap">
+        <p class="kicker">03 · The solution</p>
+        <h2 id="so-title" class="reveal">Eight modules, one ledger underneath.</h2>
+        <p class="lead narrow">Select a module to see what it does and how money flows between modules. Nothing connects to a bank's API: balances are entered by the owner and every movement is recorded in the app.</p>
+        <div class="modmap">
+          <svg class="modmap-svg" id="modmap" viewBox="0 0 900 520" role="img" aria-labelledby="modmap-title"><title id="modmap-title">How the modules connect</title></svg>
+          <div class="modmap-panel" id="modpanel" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10 · ACCOUNT -->
+    <section class="section paper" aria-labelledby="ac-title">
+      <div class="wrap">
+        <p class="kicker">04 · Bank account · /account</p>
+        <h2 id="ac-title" class="reveal">Four kinds of number, side by side, never added up.</h2>
+        <div class="annot">
+          <figure class="annot-shot reveal">
+            <img src="assets/screenshots/desktop-light-account-full.jpg" width="2145" height="3230" loading="lazy" alt="The full Overview page: cash, owed to you, owed on cards, the projection line, both credit cards, the City Bank panel with debit tally, and who took money from City Bank with a balance waterfall">
+            <button class="pin" style="--x:40%;--y:9.2%" data-pin="0" aria-label="Asset: cash in the bank">1</button>
+            <button class="pin" style="--x:36%;--y:14.3%" data-pin="1" aria-label="Receivable: owed to you">2</button>
+            <button class="pin" style="--x:53.5%;--y:14.3%" data-pin="2" aria-label="Liability: owed on cards">3</button>
+            <button class="pin" style="--x:23%;--y:22.4%" data-pin="3" aria-label="Projection">4</button>
+            <figcaption class="shot-note">Real interface · fictional values</figcaption>
+          </figure>
+          <ol class="annot-list" id="kinds"></ol>
+        </div>
+        <div class="formula reveal">
+          <div><small>Bank after loans repaid</small><b>Cash + <u>bank-loan</u> receivables</b></div>
+          <p>Card receivables are left out on purpose: when someone repays a card purchase, that money pays the card bill, not the bank. The figure is labelled <em>Projection</em>, "not money you have today".</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 11 · CARDS -->
+    <section class="section" aria-labelledby="cc-title">
+      <div class="wrap">
+        <p class="kicker">05 · Credit cards · /cards/1 · /cards/2</p>
+        <h2 id="cc-title" class="reveal">A card bill, split into who actually owes it.</h2>
+        <div class="card-split">
+          <div class="cc-stage reveal">
+            <div class="cc" id="cc" tabindex="0" aria-label="Fictional demo card">
+              <div class="cc-shine" aria-hidden="true"></div>
+              <span class="cc-bank">DEMO BANK</span><span class="cc-net">Gold</span>
+              <span class="cc-chip" aria-hidden="true"></span>
+              <span class="cc-num">•••• •••• •••• 0000</span>
+              <span class="cc-name">SAMPLE HOLDER</span>
+            </div>
+            <p class="fine">A fictional card for this demo. The app draws its own card art for City Bank Amex Gold and Community Bank Visa Platinum.</p>
+          </div>
+          <div class="cc-demo reveal" id="cardDemo">
+            <h3>Try it: record purchases on a card</h3>
+            <p class="fine">Synthetic numbers. Rules from the app: <em>available = limit − balance</em>; <em>your share = balance − what others owe</em>.</p>
+            <div class="cc-gauge"><svg viewBox="0 0 200 110" aria-hidden="true"><path class="g-bg" d="M15 100 A85 85 0 0 1 185 100"/><path class="g-fg" id="gArc" d="M15 100 A85 85 0 0 1 185 100" pathLength="100"/></svg><div class="g-text"><b id="gPct">0%</b><small>of the limit used</small></div></div>
+            <dl class="cc-figs">
+              <div><dt>Limit</dt><dd id="ccLimit">৳60,000</dd></div>
+              <div><dt>Owed on card</dt><dd id="ccOwed" class="t-coral"></dd></div>
+              <div><dt>Available</dt><dd id="ccAvail" class="t-jade"></dd></div>
+              <div><dt>Others owe you</dt><dd id="ccOthers" class="t-brass"></dd></div>
+              <div><dt>Your share</dt><dd id="ccMine"></dd></div>
+            </dl>
+            <div class="cc-actions">
+              <button class="btn btn-sm" data-cc="me">+ ৳4,000 your own purchase</button>
+              <button class="btn btn-sm" data-cc="other">+ ৳6,000 for Nadia</button>
+              <button class="btn btn-sm" data-cc="repay">Nadia repays ৳3,000</button>
+              <button class="btn btn-ghost btn-sm" data-cc="reset">Reset</button>
+            </div>
+            <ol class="log" id="ccLog" aria-live="polite"></ol>
+          </div>
+        </div>
+        <div class="shots2">
+          <figure class="reveal"><img src="assets/screenshots/desktop-light-card-amex.jpg" width="2160" height="1350" loading="lazy" alt="City Bank Amex card page: card art, you owe, available to spend, pay-by date, other people's purchases versus your own share, and a limit gauge"><figcaption>City Bank Amex · real interface, fictional values</figcaption></figure>
+          <figure class="reveal"><img src="assets/screenshots/desktop-dark-card-visa.jpg" width="2160" height="1350" loading="lazy" alt="Community Bank Visa card page in the dark theme, 93% of the limit used, with EMI still to come"><figcaption>Community Bank Visa, dark theme · real interface, fictional values</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- 12 · EMI -->
+    <section class="section deep" aria-labelledby="emi-title">
+      <div class="wrap">
+        <p class="kicker">06 · EMI installments</p>
+        <h2 id="emi-title" class="reveal">One purchase, many future dues, exact to the paisa.</h2>
+        <div class="emi">
+          <form class="emi-controls reveal" id="emiForm" onsubmit="return false">
+            <label>Purchase amount (৳)<input type="number" id="emiAmount" inputmode="decimal" min="1" step="0.01" value="25000"></label>
+            <fieldset><legend>Months</legend><div class="seg" id="emiMonths"></div></fieldset>
+            <label>First installment<input type="month" id="emiStart" value="2026-12"></label>
+            <label>Installments already paid<input type="range" id="emiPaid" min="0" max="6" value="0"><output id="emiPaidOut">0</output></label>
+            <p class="fine" id="emiRule"></p>
+            <p class="fine warn" id="emiCharges"></p>
+          </form>
+          <div class="emi-out reveal">
+            <dl class="emi-figs">
+              <div><dt>Monthly installment</dt><dd id="emiEach"></dd></div>
+              <div><dt>Last installment</dt><dd id="emiLast"></dd></div>
+              <div><dt>Total payable</dt><dd id="emiTotal"></dd></div>
+              <div><dt>Still to come</dt><dd id="emiLeft" class="t-brass"></dd></div>
+            </dl>
+            <ol class="emi-timeline" id="emiTimeline" aria-label="Installment schedule"></ol>
+            <p class="fine">This calculator uses the same rule as the app's <code>splitInstallments</code> function (integer paisa, floor division, remainder on the last month). It does not add interest because the app doesn't either.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 13 · DEBTORS -->
+    <section class="section paper" aria-labelledby="db-title">
+      <div class="wrap">
+        <p class="kicker">07 · People & loans · /debtors</p>
+        <h2 id="db-title" class="reveal">Every debt has a person, a source, a status and a date.</h2>
+        <div class="debtor">
+          <div class="debtor-flow reveal" id="debtorFlow">
+            <ol class="steps" id="debtorSteps"></ol>
+            <div class="profile-card" aria-live="polite">
+              <div class="pc-head"><span class="ava">NA</span><div><b>Nadia</b><span class="pill" id="pcStatus">—</span></div></div>
+              <div class="pc-owed"><small>Owes you now</small><b id="pcOwed">৳0</b></div>
+              <div class="bar"><span id="pcBar"></span></div>
+              <p class="pc-sub" id="pcSub">Borrowed ৳0 · repaid ৳0</p>
+              <ol class="pc-hist" id="pcHist"></ol>
+            </div>
+            <div class="flow-ctl"><button class="btn btn-sm btn-primary" id="debtNext">Next step →</button><button class="btn btn-sm btn-ghost" id="debtReset">Reset</button></div>
+            <p class="fine">Fictional person and amounts. Statuses and their wording come from the app's code.</p>
+          </div>
+          <div class="reveal">
+            <h3 class="h3">Status, from the code</h3>
+            <dl class="statuses" id="statuses"></dl>
+            <figure class="mini-shot"><img src="assets/screenshots/desktop-light-people-list.jpg" width="2160" height="1350" loading="lazy" alt="People list rows: each person with status, how much is repaid, source tags such as City Bank account or Amex card, and the next due date"><figcaption>Real interface · fictional names and values</figcaption></figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 14 · REPAYMENTS -->
+    <section class="section" aria-labelledby="rp-title">
+      <div class="wrap">
+        <p class="kicker">08 · Repayments · /repayments</p>
+        <h2 id="rp-title" class="reveal">Where a repayment goes is a choice, not a guess.</h2>
+        <div class="rp">
+          <svg class="rp-flow reveal" viewBox="0 0 900 330" role="img" aria-labelledby="rpf-t rpf-d"><title id="rpf-t">Repayment flow</title><desc id="rpf-d">A repayment from a person goes to either a loan or a specific card. A loan repayment can optionally be added to the bank balance; a card repayment can lower the card balance. Within the chosen source, the earliest due item is cleared first.</desc>
+            <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+            <g class="node"><rect x="20" y="130" width="170" height="70" rx="14"/><text x="105" y="160">Repayment</text><text class="sub" x="105" y="182">bank transfer · cash · bKash · Nagad</text></g>
+            <g class="node"><rect x="300" y="40" width="190" height="70" rx="14"/><text x="395" y="70">Applies to a loan</text><text class="sub" x="395" y="92">earliest pay-back date first</text></g>
+            <g class="node"><rect x="300" y="220" width="190" height="70" rx="14"/><text x="395" y="250">Applies to a card</text><text class="sub" x="395" y="272">earliest installment first</text></g>
+            <g class="node n-jade"><rect x="610" y="40" width="260" height="70" rx="14"/><text x="740" y="70">+ City Bank balance</text><text class="sub" x="740" y="92">only if ticked (default on for transfer)</text></g>
+            <g class="node n-coral"><rect x="610" y="220" width="260" height="70" rx="14"/><text x="740" y="250">− that card's balance</text><text class="sub" x="740" y="272">"put toward the card bill"</text></g>
+            <path class="edge" d="M190 155 C 240 120, 250 80, 300 75" marker-end="url(#ah)"/><path class="edge" d="M190 175 C 240 210, 250 250, 300 255" marker-end="url(#ah)"/>
+            <path class="edge dash" d="M490 75 L 610 75" marker-end="url(#ah)"/><path class="edge dash" d="M490 255 L 610 255" marker-end="url(#ah)"/>
+            <circle class="pulse" r="6"><animateMotion dur="3.2s" repeatCount="indefinite" path="M190 155 C 240 120, 250 80, 300 75 L 610 75"/></circle>
+          </svg>
+          <div class="rp-side reveal">
+            <h3 class="h3">Consistency rules</h3>
+            <ul class="rules" id="rules"></ul>
+          </div>
+        </div>
+        <figure class="wide-shot reveal"><img src="assets/screenshots/desktop-light-repayments.jpg" width="2160" height="1350" loading="lazy" alt="Repayments page: collected in the last 30 days, still owed, overdue, due in 30 days, data checks, a weekly collection chart and how late the money is"><figcaption>Repayments · real interface, fictional values</figcaption></figure>
+      </div>
+    </section>
+
+    <!-- 15 · RESEARCH -->
+    <section class="section deep" aria-labelledby="rs-title">
+      <div class="wrap">
+        <p class="kicker">09 · Research ledger · /research</p>
+        <h2 id="rs-title" class="reveal">A team's money, kept apart, settled transparently.</h2>
+        <div class="split">
+          <div class="reveal">
+            <p class="lead" data-text="research.why"></p>
+            <ul class="ticks" id="researchFeatures"></ul>
+          </div>
+          <div class="settle reveal" id="settleDemo">
+            <h3 class="h3">Settlement rule, worked through</h3>
+            <p class="fine">Fictional team. Total expenses ৳20,000.</p>
+            <table class="settle-table"><thead><tr><th scope="col">Member</th><th scope="col">Gave directly</th><th scope="col">+ Expenses paid</th><th scope="col">= Settlement</th></tr></thead><tbody id="settleBody"></tbody><tfoot><tr><th scope="row">Total</th><td></td><td></td><td id="settleTotal"></td></tr></tfoot></table>
+            <div class="stack-bar" id="settleBar" aria-hidden="true"></div>
+          </div>
+        </div>
+        <div class="shots2">
+          <figure class="reveal"><img src="assets/screenshots/desktop-light-research-settlement.jpg" width="2160" height="1350" loading="lazy" alt="Research settlement: total expenses, a bar split by member, and one card per member showing contributions plus expenses paid equals settlement"><figcaption>Settlement · real interface, fictional names and values</figcaption></figure>
+          <figure class="reveal"><img src="assets/screenshots/desktop-light-research-expenses.jpg" width="2160" height="1350" loading="lazy" alt="Research expenses: total, where the money went by facility, and a spending calendar"><figcaption>Expenses · real interface, fictional facilities and values</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- 16 · ANALYTICS -->
+    <section class="section paper" aria-labelledby="an-title">
+      <div class="wrap">
+        <p class="kicker">10 · Monthly analytics</p>
+        <h2 id="an-title" class="reveal">Trends that answer real questions.</h2>
+        <p class="lead narrow">The app draws its charts by hand in SVG (no chart library). Below are sample charts in the same styles, with <strong>synthetic data</strong>; the screenshots show the real ones.</p>
+        <div class="charts">
+          <figure class="chart reveal"><figcaption><b>Lent out vs paid back, by month</b><span class="tag">sample data</span></figcaption><div class="chart-tabs" role="group" aria-label="Range"><button aria-pressed="true" data-range="6">6 months</button><button aria-pressed="false" data-range="12">12 months</button></div><svg id="flowChart" viewBox="0 0 560 260" role="img" aria-label="Bars for lent out and paid back each month, with a line for what is still owed at each month end"></svg><p class="chart-read" id="flowRead" aria-live="polite">Tap or hover a month.</p></figure>
+          <figure class="chart reveal"><figcaption><b>How late the money is</b><span class="tag">sample data</span></figcaption><div id="agingBar" class="aging"></div><ul class="legend" id="agingLegend"></ul></figure>
+          <figure class="chart reveal"><figcaption><b>Card limit used</b><span class="tag">sample data</span></figcaption><div class="util" id="util"></div></figure>
+        </div>
+        <div class="shots2">
+          <figure class="reveal"><img src="assets/screenshots/desktop-light-people-insights.jpg" width="2160" height="1350" loading="lazy" alt="People insights: owed to you now, repaid percentage, bank loans, overdue, due in 7 days, and lent versus repaid over time"><figcaption>People · Insights · real interface, fictional values</figcaption></figure>
+          <figure class="reveal"><img src="assets/screenshots/desktop-light-research-monthly.jpg" width="2160" height="1350" loading="lazy" alt="Research by month: money in and out month by month with a running balance"><figcaption>Research · By month · real interface, fictional values</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- 22 · DEMOS -->
+    <section id="demos" class="section deep" aria-labelledby="dm-title">
+      <div class="wrap">
+        <p class="kicker">11 · Interactive workflows</p>
+        <h2 id="dm-title" class="reveal">Five workflows you can run here.</h2>
+        <p class="lead narrow">Everything below runs in this page with synthetic data. Nothing is sent anywhere and no real transaction happens.</p>
+        <div class="demo" id="demo">
+          <div class="demo-tabs" role="tablist" aria-label="Workflow demos">
+            <button role="tab" id="t-a" aria-controls="p-demo" aria-selected="true" data-demo="lend">A · Lending</button>
+            <button role="tab" id="t-b" aria-controls="p-demo" aria-selected="false" data-demo="repay">B · Repayment</button>
+            <button role="tab" id="t-c" aria-controls="p-demo" aria-selected="false" data-demo="card">C · Card purchase</button>
+            <button role="tab" id="t-d" aria-controls="p-demo" aria-selected="false" data-demo="emi">D · EMI schedule</button>
+            <button role="tab" id="t-e" aria-controls="p-demo" aria-selected="false" data-demo="overview">E · Overview</button>
+          </div>
+          <div class="demo-panel" id="p-demo" role="tabpanel" aria-labelledby="t-a">
+            <div class="demo-left">
+              <p class="demo-desc" id="demoDesc"></p>
+              <div class="demo-actions" id="demoActions"></div>
+              <ol class="log" id="demoLog" aria-live="polite"></ol>
+            </div>
+            <div class="demo-board" id="demoBoard"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 17 · DESIGN SYSTEM -->
+    <section class="section paper" aria-labelledby="ds-title">
+      <div class="wrap">
+        <p class="kicker">12 · Design system</p>
+        <h2 id="ds-title" class="reveal">Two themes, one vocabulary for money.</h2>
+        <div class="ds-themes">
+          <div class="theme-card light reveal"><b>Executive Minimal</b><span>porcelain paper, graphite ink, deep jade, brass for money owed</span><ul class="swatches" id="swLight"></ul></div>
+          <div class="theme-card dark reveal"><b>Midnight Finance</b><span>midnight, silver ink, luminous jade, warm brass</span><ul class="swatches" id="swDark"></ul></div>
+        </div>
+        <div class="ds-grid">
+          <div class="ds-type reveal"><h3 class="h3">Type</h3><p class="serif-sample">People &amp; loans</p><p class="fine">Instrument Serif: page titles only, never numbers</p><p class="sans-sample">Owed to you <span class="tnum">৳1,32,980</span></p><p class="fine">IBM Plex Sans, tabular digits wherever money appears; Noto Sans Bengali for ৳</p></div>
+          <div class="ds-gallery reveal">
+            <h3 class="h3">Components <small>(rebuilt here to inspect; select one)</small></h3>
+            <div class="ds-tabs" role="tablist" aria-label="Components" id="dsTabs"></div>
+            <div class="ds-stage" id="dsStage" role="tabpanel"></div>
+          </div>
+        </div>
+        <ul class="decisions" id="decisions"></ul>
+      </div>
+    </section>
+
+    <!-- 18 · RESPONSIVE -->
+    <section class="section" aria-labelledby="rv-title">
+      <div class="wrap">
+        <p class="kicker">13 · Responsive</p>
+        <h2 id="rv-title" class="reveal">The same ledger at every size, each layout captured for real.</h2>
+        <div class="dev-ctl">
+          <div class="seg" role="group" aria-label="Device" id="devSeg"></div>
+          <div class="seg" role="group" aria-label="Screen" id="scrSeg"></div>
+        </div>
+        <div class="dev-stage" id="devStage" aria-live="polite"></div>
+        <p class="shot-note center">Each frame shows a real capture at that size: desktop 1440 px, tablet 834 px, phone 390 px. Names and amounts are fictional.</p>
+      </div>
+    </section>
+
+    <!-- 19 · ARCHITECTURE -->
+    <section id="architecture" class="section deep" aria-labelledby="ar-title">
+      <div class="wrap">
+        <p class="kicker">14 · Technical architecture</p>
+        <h2 id="ar-title" class="reveal">Thin server, strict database, everything in Mumbai.</h2>
+        <div class="arch">
+          <svg id="archSvg" class="arch-svg" viewBox="0 0 1100 330" role="group" aria-label="Architecture diagram. Each part is a button."></svg>
+          <div class="arch-panel" id="archPanel" aria-live="polite"></div>
+        </div>
+        <div class="stack" id="stack"></div>
+      </div>
+    </section>
+
+    <!-- 20 · DATA MODEL -->
+    <section class="section" aria-labelledby="dmod-title">
+      <div class="wrap">
+        <p class="kicker">15 · Data model</p>
+        <h2 id="dmod-title" class="reveal">Ten tables and views, owned row by row.</h2>
+        <p class="lead narrow">Every table carries an <code>owner_id</code>, and RLS limits each row to its owner (or, for the research tables, a linked read-only viewer). Hover or focus a table to see its relationships. Deleting a person who still has records is refused by the foreign keys.</p>
+        <div class="erd-wrap"><svg id="erd" class="erd" viewBox="0 0 1340 540" role="img" aria-label="Entity relationship diagram"></svg></div>
+        <div class="cards3" id="constraints"></div>
+      </div>
+    </section>
+
+    <!-- 21 · SECURITY -->
+    <section id="security" class="section deep" aria-labelledby="sc-title">
+      <div class="wrap">
+        <p class="kicker">16 · Authentication & security</p>
+        <h2 id="sc-title" class="reveal">Defence in depth, with the database as the last word.</h2>
+        <p class="lead narrow">No system is unbreakable. These are the measures in place.</p>
+        <div class="sec-grid" id="secGrid"></div>
+        <div class="roles reveal">
+          <div class="role"><b>Admin</b><span>email + password → authenticator code (aal2) → every page and every write</span></div>
+          <div class="role"><b>Viewer</b><span>research ledger only, read-only, enforced by RLS</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 23 · CHALLENGES -->
+    <section class="section paper" aria-labelledby="ch-title">
+      <div class="wrap">
+        <p class="kicker">17 · Engineering challenges</p>
+        <h2 id="ch-title" class="reveal">Problems solved along the way.</h2>
+        <div class="accordion" id="challenges"></div>
+      </div>
+    </section>
+
+    <!-- 24 · TIMELINE -->
+    <section class="section" aria-labelledby="tl-title">
+      <div class="wrap">
+        <p class="kicker">18 · Timeline</p>
+        <h2 id="tl-title" class="reveal">Six weeks, from first schema to daily use.</h2>
+        <ol class="timeline" id="timeline"></ol>
+        <p class="fine center">Dates are from the git history (13 Oct – 23 Nov 2026).</p>
+      </div>
+    </section>
+
+    <!-- 25–27 · QUALITY, CONTRIBUTION, OUTCOMES -->
+    <section class="section deep" aria-labelledby="q-title">
+      <div class="wrap">
+        <p class="kicker">19 · Quality</p>
+        <h2 id="q-title" class="reveal">Measured where possible, labelled where not.</h2>
+        <div class="quality" id="quality"></div>
+        <div class="split two-col">
+          <div class="reveal">
+            <p class="kicker">20 · Contribution</p>
+            <h3 class="h2s">What I did</h3>
+            <ul class="ticks" id="contrib"></ul>
+            <p class="fine" data-text="contributionNote"></p>
+          </div>
+          <div class="reveal">
+            <p class="kicker">21 · Outcomes</p>
+            <h3 class="h2s">What it delivers</h3>
+            <ul class="ticks" id="outcomes"></ul>
+            <p class="fine">Functional outcomes only. No user numbers, revenue or time-saved figures are claimed because none were measured.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 28 · GALLERY -->
+    <section id="gallery" class="section" aria-labelledby="ga-title">
+      <div class="wrap">
+        <p class="kicker">22 · Gallery</p>
+        <h2 id="ga-title" class="reveal">The real interface.</h2>
+        <p class="lead narrow">Every screenshot is a capture of the running app. Before each capture, every person's name, email, card number and amount was replaced with fictional values.</p>
+        <ul class="gallery" id="galleryGrid"></ul>
+      </div>
+    </section>
+
+    <!-- CLOSING -->
+    <section class="closing" aria-labelledby="cl-title">
+      <div class="wrap">
+        <p class="eyebrow center"><span class="dot"></span>RMR Finance</p>
+        <h2 id="cl-title" class="center" data-text="meta.statement"></h2>
+        <div class="hero-cta center">
+          <a class="btn btn-ghost" data-href="portfolio" href="../../#projects">← Back to portfolio</a>
+          <a class="btn btn-ghost" data-href="next" href="#">Next project →</a>
+        </div>
+        <p class="fine center" data-text="meta.liveNote"></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot"><div class="wrap"><span>RMR Finance case study · 2026</span><a href="#top" class="totop">Back to top ↑</a></div></footer>
+
+  <dialog class="lightbox" id="lightbox" aria-label="Screenshot viewer">
+    <button class="lb-close" data-lb="close" aria-label="Close">✕</button>
+    <button class="lb-nav lb-prev" data-lb="prev" aria-label="Previous screenshot">‹</button>
+    <figure><div class="lb-img"><img id="lbImg" alt=""></div><figcaption id="lbCap"></figcaption></figure>
+    <button class="lb-nav lb-next" data-lb="next" aria-label="Next screenshot">›</button>
+  </dialog>
+
+  <script src="project-data.js"></script>
+  <script src="script.js" defer></script>
+</body>
+</html>
